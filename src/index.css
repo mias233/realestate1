@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #000000;
+    --surface: #050505;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: #10b981; /* Green lines */
+  }
+
+  .dark {
+    --background: #000000;
+    --surface: #050505;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: #10b981; /* Green lines */
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--text-main);
+    background-image: none; /* Solid black */
+    @apply antialiased transition-colors duration-500 font-sans min-h-screen relative;
+  }
+  
+  .dark body {
+    background-image: none;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-black/80 backdrop-blur-xl border border-primary-500/50 shadow-[0_0_15px_rgba(16,185,129,0.15)] rounded-3xl transition-all duration-300;
+  }
+  
+  .btn-primary {
+    @apply px-5 py-2.5 bg-black hover:bg-primary-900 border border-primary-500 text-primary-400 hover:text-primary-300 rounded-xl font-medium transition-all duration-300 shadow-[0_0_10px_rgba(16,185,129,0.2)] hover:shadow-[0_0_20px_rgba(16,185,129,0.4)] active:scale-[0.97] flex items-center justify-center;
+  }
+
+  .btn-secondary {
+    @apply px-5 py-2.5 bg-black hover:bg-slate-900 text-textMain border border-primary-500/30 hover:border-primary-500/80 rounded-xl font-medium transition-all duration-300 shadow-sm active:scale-[0.97];
+  }
+  
+  .input-field {
+    @apply w-full px-4 py-3 bg-black border border-primary-500/50 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all duration-300 text-primary-100 placeholder:text-primary-800 shadow-inner;
+  }
+}
